@@ -13,7 +13,7 @@ services:
   ollama:
     image: ollama/ollama:latest
     volumes:
-      - ollama-data:/root/.ollama
+  - /mnt/ai/ollama:/root/.ollama
     restart: unless-stopped
 volumes:
   vault-data:
