@@ -2,7 +2,7 @@ import base64, json, os, sqlite3, subprocess, tempfile, hmac
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlsplit
 from pathlib import Path
-DB=os.environ.get('DB_PATH','/data/vault.db'); PASSWORD=os.environ.get('COURTVAULT_PASSWORD',''); VERSION='2.0.0'
+DB=os.environ.get('DB_PATH','/data/vault.db'); PASSWORD=os.environ.get('COURTVAULT_PASSWORD',''); VERSION='3.0.0'
 Path(DB).parent.mkdir(parents=True,exist_ok=True)
 def db():
     con=sqlite3.connect(DB,timeout=15); con.execute('CREATE TABLE IF NOT EXISTS vault (id INTEGER PRIMARY KEY, revision INTEGER NOT NULL, payload TEXT NOT NULL)'); con.execute("INSERT OR IGNORE INTO vault VALUES (1,0,'[]')"); con.commit(); return con
