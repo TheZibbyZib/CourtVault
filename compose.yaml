@@ -5,6 +5,8 @@ services:
       - "8085:80"
     environment:
       COURTVAULT_PASSWORD: ${COURTVAULT_PASSWORD:-}
+      OLLAMA_URL: ${OLLAMA_URL:-}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
     volumes:
       - vault-data:/data
     restart: unless-stopped
