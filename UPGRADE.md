@@ -8,3 +8,6 @@ Optional local vision: install Ollama separately on a trusted LAN machine, pull 
 Market data: eBay sold search and user-confirmed median remain; no automatic sold-price feed is implemented. Do not treat active asking prices as sale values. Condition analysis is photo exposure, manual inspection and optional local AI notes, not professional grading. HTTPS is needed for proper PWA behavior; keep app private, use password protection over HTTPS before external access.
 
 Validation: Python and JS syntax checks plus live API smoke tests for card persistence, history, collection tools and backup creation. Browser testing was blocked by environment policy; physical phone testing remains necessary.
+
+## V4.1
+Version endpoint now reports 4.1.0. Header and fixed navigation are separate; mobile grid and form widths are constrained. Compose includes a private Ollama service by default (no published port). After redeployment open the Ollama container console in Portainer and run `ollama pull gemma3:4b`. Existing OLLAMA_URL and OLLAMA_MODEL overrides still apply. Allow at least roughly 8 GB RAM for the VM, preferably more, and sufficient disk space; CPU inference may be slow. No model is downloaded automatically. Existing database volume is unchanged. The earlier market-data limitation remains.

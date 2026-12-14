@@ -5,10 +5,16 @@ services:
       - "8085:80"
     environment:
       COURTVAULT_PASSWORD: ${COURTVAULT_PASSWORD:-}
-      OLLAMA_URL: ${OLLAMA_URL:-}
-      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+      OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-gemma3:4b}
     volumes:
       - vault-data:/data
     restart: unless-stopped
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama-data:/root/.ollama
+    restart: unless-stopped
 volumes:
   vault-data:
+  ollama-data:
