@@ -3,4 +3,10 @@ services:
     build: .
     ports:
       - "8085:80"
+    environment:
+      COURTVAULT_PASSWORD: ${COURTVAULT_PASSWORD:-}
+    volumes:
+      - vault-data:/data
     restart: unless-stopped
+volumes:
+  vault-data:
