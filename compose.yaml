@@ -1,0 +1,6 @@
+services:
+  courtvault:
+    build: .
+    ports:
+      - "8085:80"
+    restart: unless-stopped
